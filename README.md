@@ -33,7 +33,7 @@ On a Linux-based system running the Ubuntu distribution,
 are required. They can be installed using `apt`:
 
 ```console
-$ sudo apt-get install xsltproc libxml2-utils`
+$ sudo apt-get install xsltproc libxml2-utils
 ```
 
 `pyang` can be used in a Python virtual environment:

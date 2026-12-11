@@ -1,0 +1,76 @@
+{
+  "types": {
+    "Req": {
+      "struct": {
+        "name": "Req",
+        "fields": {
+          "incoming": "boolean"
+        }
+      }
+    }
+  },
+  "tests": [
+    {
+      "source": "req.incoming",
+      "description": "Using a user-defined type.",
+      "context": {
+        "req": {
+          "struct": {
+            "fields": {
+              "incoming": {
+                "boolean": true
+              }
+            },
+            "tpe": {
+              "name": "Req",
+              "fields": {
+                "incoming": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Success": {
+          "boolean": true
+        }
+      }
+    },
+    {
+      "source": "5 + 4",
+      "description": "Math type",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "integer": 9
+        }
+      }
+    },
+    {
+      "source": "true && false",
+      "description": "Boolean type",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "boolean": false
+        }
+      }
+    },
+    {
+      "source": "true and",
+      "description": "Syntax error",
+      "context": {},
+      "outcome": {
+        "Failure": "Syntax"
+      }
+    },
+    {
+      "source": "5 < false",
+      "description": "Semantic error",
+      "context": {},
+      "outcome": {
+        "Failure": "Semantics"
+      }
+    }
+  ]
+}

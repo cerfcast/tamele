@@ -1,0 +1,3341 @@
+{
+  "types": {
+    "Uri": {
+      "struct": {
+        "name": "Uri",
+        "fields": {
+          "path": "string",
+          "pathquery": "string",
+          "query": "string"
+        }
+      }
+    },
+    "Headers": {
+      "struct": {
+        "name": "Headers",
+        "fields": {
+          "host": "string",
+          "user-agent": "string",
+          "referer": "string",
+          "x-cache-key": "string",
+          "content-type": "string"
+        }
+      }
+    },
+    "Request": {
+      "struct": {
+        "name": "Request",
+        "fields": {
+          "uri": {
+            "struct": {
+              "name": "Uri",
+              "fields": {
+                "path": "string",
+                "pathquery": "string",
+                "query": "string"
+              }
+            }
+          },
+          "method": "string",
+          "scheme": "string",
+          "clientip": "string",
+          "clientport": "unsigned",
+          "h": {
+            "struct": {
+              "name": "Headers",
+              "fields": {
+                "host": "string",
+                "user-agent": "string",
+                "referer": "string",
+                "x-cache-key": "string",
+                "content-type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "RequestUriString": {
+      "struct": {
+        "name": "RequestUriString",
+        "fields": {
+          "uri": "string",
+          "method": "string",
+          "scheme": "string",
+          "clientip": "string",
+          "clientport": "unsigned",
+          "h": {
+            "struct": {
+              "name": "Headers",
+              "fields": {
+                "host": "string",
+                "user-agent": "string",
+                "referer": "string",
+                "x-cache-key": "string",
+                "content-type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "Response": {
+      "struct": {
+        "name": "Response",
+        "fields": {
+          "h": {
+            "struct": {
+              "name": "Headers",
+              "fields": {
+                "host": "string",
+                "user-agent": "string",
+                "referer": "string",
+                "x-cache-key": "string",
+                "content-type": "string"
+              }
+            }
+          },
+          "status": "unsigned"
+        }
+      }
+    },
+    "Variables": {
+      "struct": {
+        "name": "Variables",
+        "fields": {
+          "unset": "string",
+          "myvar1": "string"
+        }
+      }
+    }
+  },
+  "tests": [
+    {
+      "source": "req.h.x-cache-key",
+      "description": "var-req-h: -03 Section 5.",
+      "context": {
+        "req": {
+          "struct": {
+            "fields": {
+              "h": {
+                "struct": {
+                  "fields": {
+                    "host": {
+                      "string": "example.com"
+                    },
+                    "user-agent": {
+                      "string": "Mozilla/5.0 Safari/605"
+                    },
+                    "referer": {
+                      "string": "www.x.com"
+                    },
+                    "x-cache-key": {
+                      "string": "abc"
+                    }
+                  },
+                  "tpe": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "tpe": {
+              "name": "Request",
+              "fields": {
+                "uri": {
+                  "struct": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                },
+                "method": "string",
+                "scheme": "string",
+                "clientip": "string",
+                "clientport": "unsigned",
+                "h": {
+                  "struct": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Success": {
+          "string": "abc"
+        }
+      }
+    },
+    {
+      "source": "req.uri",
+      "description": "var-req-uri: -03 Section 5.",
+      "context": {
+        "req": {
+          "struct": {
+            "fields": {
+              "uri": {
+                "string": "/a/b/c.mp4?k1=v1&k2=&k3"
+              }
+            },
+            "tpe": {
+              "name": "RequestUriString",
+              "fields": {
+                "uri": "string",
+                "method": "string",
+                "scheme": "string",
+                "clientip": "string",
+                "clientport": "unsigned",
+                "h": {
+                  "struct": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Success": {
+          "string": "/a/b/c.mp4?k1=v1&k2=&k3"
+        }
+      }
+    },
+    {
+      "source": "req.uri.path",
+      "description": "var-req-uri-path: -03 Section 5.",
+      "context": {
+        "req": {
+          "struct": {
+            "fields": {
+              "uri": {
+                "struct": {
+                  "fields": {
+                    "path": {
+                      "string": "/a/b/c.mp4"
+                    },
+                    "pathquery": {
+                      "string": "/a/b/c.mp4?k1=v1&k2=&k3"
+                    },
+                    "query": {
+                      "string": "k1=v1&k2=&k3"
+                    }
+                  },
+                  "tpe": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "tpe": {
+              "name": "Request",
+              "fields": {
+                "uri": {
+                  "struct": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                },
+                "method": "string",
+                "scheme": "string",
+                "clientip": "string",
+                "clientport": "unsigned",
+                "h": {
+                  "struct": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Success": {
+          "string": "/a/b/c.mp4"
+        }
+      }
+    },
+    {
+      "source": "req.uri.pathquery",
+      "description": "var-req-uri-pathquery: -03 Section 5.",
+      "context": {
+        "req": {
+          "struct": {
+            "fields": {
+              "uri": {
+                "struct": {
+                  "fields": {
+                    "path": {
+                      "string": "/a/b/c.mp4"
+                    },
+                    "pathquery": {
+                      "string": "/a/b/c.mp4?k1=v1&k2=&k3"
+                    },
+                    "query": {
+                      "string": "k1=v1&k2=&k3"
+                    }
+                  },
+                  "tpe": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "tpe": {
+              "name": "Request",
+              "fields": {
+                "uri": {
+                  "struct": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                },
+                "method": "string",
+                "scheme": "string",
+                "clientip": "string",
+                "clientport": "unsigned",
+                "h": {
+                  "struct": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Success": {
+          "string": "/a/b/c.mp4?k1=v1&k2=&k3"
+        }
+      }
+    },
+    {
+      "source": "req.uri.query",
+      "description": "var-req-uri-query: -03 Section 5.",
+      "context": {
+        "req": {
+          "struct": {
+            "fields": {
+              "uri": {
+                "struct": {
+                  "fields": {
+                    "path": {
+                      "string": "/a/b/c.mp4"
+                    },
+                    "pathquery": {
+                      "string": "/a/b/c.mp4?k1=v1&k2=&k3"
+                    },
+                    "query": {
+                      "string": "k1=v1&k2=&k3"
+                    }
+                  },
+                  "tpe": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "tpe": {
+              "name": "Request",
+              "fields": {
+                "uri": {
+                  "struct": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                },
+                "method": "string",
+                "scheme": "string",
+                "clientip": "string",
+                "clientport": "unsigned",
+                "h": {
+                  "struct": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Success": {
+          "string": "k1=v1&k2=&k3"
+        }
+      }
+    },
+    {
+      "source": "req.uri.query.k1",
+      "description": "var-query-key: -03 Section 5. req.uri.query.<key> comes from the String Uri.query, which cannot also be a struct of keys; the evaluator must derive the key from it.",
+      "context": {
+        "req": {
+          "struct": {
+            "fields": {
+              "uri": {
+                "struct": {
+                  "fields": {
+                    "path": {
+                      "string": "/a/b/c.mp4"
+                    },
+                    "pathquery": {
+                      "string": "/a/b/c.mp4?k1=v1&k2=&k3"
+                    },
+                    "query": {
+                      "string": "k1=v1&k2=&k3"
+                    }
+                  },
+                  "tpe": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "tpe": {
+              "name": "Request",
+              "fields": {
+                "uri": {
+                  "struct": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                },
+                "method": "string",
+                "scheme": "string",
+                "clientip": "string",
+                "clientport": "unsigned",
+                "h": {
+                  "struct": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Success": {
+          "string": "v1"
+        }
+      }
+    },
+    {
+      "source": "req.uri.query.k2",
+      "description": "var-query-key-empty-value: -03 Section 5. key present with no value ('a=') returns empty string, not nil. req.uri.query.<key> comes from the String Uri.query, which cannot also be a struct of keys; the evaluator must derive the key from it.",
+      "context": {
+        "req": {
+          "struct": {
+            "fields": {
+              "uri": {
+                "struct": {
+                  "fields": {
+                    "path": {
+                      "string": "/a/b/c.mp4"
+                    },
+                    "pathquery": {
+                      "string": "/a/b/c.mp4?k1=v1&k2=&k3"
+                    },
+                    "query": {
+                      "string": "k1=v1&k2=&k3"
+                    }
+                  },
+                  "tpe": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "tpe": {
+              "name": "Request",
+              "fields": {
+                "uri": {
+                  "struct": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                },
+                "method": "string",
+                "scheme": "string",
+                "clientip": "string",
+                "clientport": "unsigned",
+                "h": {
+                  "struct": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Success": {
+          "string": ""
+        }
+      }
+    },
+    {
+      "source": "req.uri.query.nokey",
+      "description": "var-query-key-absent: -03 Section 5. absent key returns nil. req.uri.query.<key> comes from the String Uri.query, which cannot also be a struct of keys; the evaluator must derive the key from it.",
+      "context": {
+        "req": {
+          "struct": {
+            "fields": {
+              "uri": {
+                "struct": {
+                  "fields": {
+                    "path": {
+                      "string": "/a/b/c.mp4"
+                    },
+                    "pathquery": {
+                      "string": "/a/b/c.mp4?k1=v1&k2=&k3"
+                    },
+                    "query": {
+                      "string": "k1=v1&k2=&k3"
+                    }
+                  },
+                  "tpe": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "tpe": {
+              "name": "Request",
+              "fields": {
+                "uri": {
+                  "struct": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                },
+                "method": "string",
+                "scheme": "string",
+                "clientip": "string",
+                "clientport": "unsigned",
+                "h": {
+                  "struct": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Success": "nil"
+      }
+    },
+    {
+      "source": "req.uri.query.nokey == nil",
+      "description": "var-query-key-absent-is-nil: -03 Section 5. req.uri.query.<key> comes from the String Uri.query, which cannot also be a struct of keys; the evaluator must derive the key from it.",
+      "context": {
+        "req": {
+          "struct": {
+            "fields": {
+              "uri": {
+                "struct": {
+                  "fields": {
+                    "path": {
+                      "string": "/a/b/c.mp4"
+                    },
+                    "pathquery": {
+                      "string": "/a/b/c.mp4?k1=v1&k2=&k3"
+                    },
+                    "query": {
+                      "string": "k1=v1&k2=&k3"
+                    }
+                  },
+                  "tpe": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "tpe": {
+              "name": "Request",
+              "fields": {
+                "uri": {
+                  "struct": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                },
+                "method": "string",
+                "scheme": "string",
+                "clientip": "string",
+                "clientport": "unsigned",
+                "h": {
+                  "struct": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Success": {
+          "boolean": true
+        }
+      }
+    },
+    {
+      "source": "req.uri.querykv.k1",
+      "description": "var-querykv: -03 Section 5. Uri has no querykv field; the evaluator must derive req.uri.querykv.<key> from Uri.query.",
+      "context": {
+        "req": {
+          "struct": {
+            "fields": {
+              "uri": {
+                "struct": {
+                  "fields": {
+                    "path": {
+                      "string": "/a/b/c.mp4"
+                    },
+                    "pathquery": {
+                      "string": "/a/b/c.mp4?k1=v1&k2=&k3"
+                    },
+                    "query": {
+                      "string": "k1=v1&k2=&k3"
+                    }
+                  },
+                  "tpe": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "tpe": {
+              "name": "Request",
+              "fields": {
+                "uri": {
+                  "struct": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                },
+                "method": "string",
+                "scheme": "string",
+                "clientip": "string",
+                "clientport": "unsigned",
+                "h": {
+                  "struct": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Success": {
+          "string": "k1=v1"
+        }
+      }
+    },
+    {
+      "source": "req.uri.querykv.k2",
+      "description": "var-querykv-empty: -03 Section 5. Uri has no querykv field; the evaluator must derive req.uri.querykv.<key> from Uri.query.",
+      "context": {
+        "req": {
+          "struct": {
+            "fields": {
+              "uri": {
+                "struct": {
+                  "fields": {
+                    "path": {
+                      "string": "/a/b/c.mp4"
+                    },
+                    "pathquery": {
+                      "string": "/a/b/c.mp4?k1=v1&k2=&k3"
+                    },
+                    "query": {
+                      "string": "k1=v1&k2=&k3"
+                    }
+                  },
+                  "tpe": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "tpe": {
+              "name": "Request",
+              "fields": {
+                "uri": {
+                  "struct": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                },
+                "method": "string",
+                "scheme": "string",
+                "clientip": "string",
+                "clientport": "unsigned",
+                "h": {
+                  "struct": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Success": {
+          "string": "k2="
+        }
+      }
+    },
+    {
+      "source": "req.method",
+      "description": "var-method: -03 Section 5.",
+      "context": {
+        "req": {
+          "struct": {
+            "fields": {
+              "method": {
+                "string": "GET"
+              }
+            },
+            "tpe": {
+              "name": "Request",
+              "fields": {
+                "uri": {
+                  "struct": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                },
+                "method": "string",
+                "scheme": "string",
+                "clientip": "string",
+                "clientport": "unsigned",
+                "h": {
+                  "struct": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Success": {
+          "string": "GET"
+        }
+      }
+    },
+    {
+      "source": "req.scheme",
+      "description": "var-scheme: -03 Section 5.",
+      "context": {
+        "req": {
+          "struct": {
+            "fields": {
+              "scheme": {
+                "string": "https"
+              }
+            },
+            "tpe": {
+              "name": "Request",
+              "fields": {
+                "uri": {
+                  "struct": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                },
+                "method": "string",
+                "scheme": "string",
+                "clientip": "string",
+                "clientport": "unsigned",
+                "h": {
+                  "struct": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Success": {
+          "string": "https"
+        }
+      }
+    },
+    {
+      "source": "req.clientip",
+      "description": "var-clientip-v4: -03 Section 5.",
+      "context": {
+        "req": {
+          "struct": {
+            "fields": {
+              "clientip": {
+                "string": "10.2.3.4"
+              }
+            },
+            "tpe": {
+              "name": "Request",
+              "fields": {
+                "uri": {
+                  "struct": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                },
+                "method": "string",
+                "scheme": "string",
+                "clientip": "string",
+                "clientport": "unsigned",
+                "h": {
+                  "struct": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Success": {
+          "string": "10.2.3.4"
+        }
+      }
+    },
+    {
+      "source": "req.clientip",
+      "description": "var-clientip-v6-no-brackets: -03 Section 5. IPv6 MUST NOT be enclosed in [].",
+      "context": {
+        "req": {
+          "struct": {
+            "fields": {
+              "clientip": {
+                "string": "2001:db8::1"
+              }
+            },
+            "tpe": {
+              "name": "Request",
+              "fields": {
+                "uri": {
+                  "struct": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                },
+                "method": "string",
+                "scheme": "string",
+                "clientip": "string",
+                "clientport": "unsigned",
+                "h": {
+                  "struct": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Success": {
+          "string": "2001:db8::1"
+        }
+      }
+    },
+    {
+      "source": "req.clientport",
+      "description": "var-clientport: -03 Section 5. type Unsigned.",
+      "context": {
+        "req": {
+          "struct": {
+            "fields": {
+              "clientport": {
+                "unsigned": 4433
+              }
+            },
+            "tpe": {
+              "name": "Request",
+              "fields": {
+                "uri": {
+                  "struct": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                },
+                "method": "string",
+                "scheme": "string",
+                "clientip": "string",
+                "clientport": "unsigned",
+                "h": {
+                  "struct": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Success": {
+          "unsigned": 4433
+        }
+      }
+    },
+    {
+      "source": "resp.h.content-type",
+      "description": "var-resp-h: -03 Section 5.",
+      "context": {
+        "resp": {
+          "struct": {
+            "fields": {
+              "h": {
+                "struct": {
+                  "fields": {
+                    "content-type": {
+                      "string": "text/html"
+                    }
+                  },
+                  "tpe": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "tpe": {
+              "name": "Response",
+              "fields": {
+                "h": {
+                  "struct": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                },
+                "status": "unsigned"
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Success": {
+          "string": "text/html"
+        }
+      }
+    },
+    {
+      "source": "resp.status",
+      "description": "var-resp-status: -03 Section 5. type Unsigned.",
+      "context": {
+        "resp": {
+          "struct": {
+            "fields": {
+              "status": {
+                "unsigned": 200
+              }
+            },
+            "tpe": {
+              "name": "Response",
+              "fields": {
+                "h": {
+                  "struct": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                },
+                "status": "unsigned"
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Success": {
+          "unsigned": 200
+        }
+      }
+    },
+    {
+      "source": "req.nosuch",
+      "description": "var-unknown-rejected: -03 Section 9.1. unknown MEL variable name is a compile-time error. Compile-time error (9.1), written as Failure Semantics: tamele splits failures into Syntax and Semantics, not compile-time and runtime.",
+      "context": {
+        "req": {
+          "struct": {
+            "fields": {
+              "uri": {
+                "struct": {
+                  "fields": {
+                    "path": {
+                      "string": "/a/b/c.mp4"
+                    },
+                    "pathquery": {
+                      "string": "/a/b/c.mp4?k1=v1&k2=&k3"
+                    },
+                    "query": {
+                      "string": "k1=v1&k2=&k3"
+                    }
+                  },
+                  "tpe": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                }
+              },
+              "method": {
+                "string": "GET"
+              },
+              "scheme": {
+                "string": "https"
+              },
+              "clientip": {
+                "string": "10.2.3.4"
+              },
+              "clientport": {
+                "unsigned": 4433
+              },
+              "h": {
+                "struct": {
+                  "fields": {
+                    "host": {
+                      "string": "example.com"
+                    },
+                    "user-agent": {
+                      "string": "Mozilla/5.0 Safari/605"
+                    },
+                    "referer": {
+                      "string": "www.x.com"
+                    },
+                    "x-cache-key": {
+                      "string": "abc"
+                    }
+                  },
+                  "tpe": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "tpe": {
+              "name": "Request",
+              "fields": {
+                "uri": {
+                  "struct": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                },
+                "method": "string",
+                "scheme": "string",
+                "clientip": "string",
+                "clientport": "unsigned",
+                "h": {
+                  "struct": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Failure": "Semantics"
+      }
+    },
+    {
+      "source": "req.host . \" is my host from player\"",
+      "description": "var-fig3-req-host-rejected: -03 Section 9.1. Figure 3 uses req.host, which is not a Table 1 variable; by 9.1 it is a compile error. Likely a draft typo for req.h.host. Compile-time error (9.1), written as Failure Semantics: tamele splits failures into Syntax and Semantics, not compile-time and runtime.",
+      "context": {
+        "req": {
+          "struct": {
+            "fields": {
+              "uri": {
+                "struct": {
+                  "fields": {
+                    "path": {
+                      "string": "/a/b/c.mp4"
+                    },
+                    "pathquery": {
+                      "string": "/a/b/c.mp4?k1=v1&k2=&k3"
+                    },
+                    "query": {
+                      "string": "k1=v1&k2=&k3"
+                    }
+                  },
+                  "tpe": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                }
+              },
+              "method": {
+                "string": "GET"
+              },
+              "scheme": {
+                "string": "https"
+              },
+              "clientip": {
+                "string": "10.2.3.4"
+              },
+              "clientport": {
+                "unsigned": 4433
+              },
+              "h": {
+                "struct": {
+                  "fields": {
+                    "host": {
+                      "string": "example.com"
+                    },
+                    "user-agent": {
+                      "string": "Mozilla/5.0 Safari/605"
+                    },
+                    "referer": {
+                      "string": "www.x.com"
+                    },
+                    "x-cache-key": {
+                      "string": "abc"
+                    }
+                  },
+                  "tpe": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "tpe": {
+              "name": "Request",
+              "fields": {
+                "uri": {
+                  "struct": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                },
+                "method": "string",
+                "scheme": "string",
+                "clientip": "string",
+                "clientport": "unsigned",
+                "h": {
+                  "struct": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Failure": "Semantics"
+      }
+    },
+    {
+      "source": "var.unset == nil",
+      "description": "uservar-unset-is-nil: -03 Section 8. accessing a user variable before it is set returns nil. Variables declares this variable and the value leaves it out, which is how the file writes a variable that is not set.",
+      "context": {
+        "var": {
+          "struct": {
+            "fields": {},
+            "tpe": {
+              "name": "Variables",
+              "fields": {
+                "unset": "string",
+                "myvar1": "string"
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Success": {
+          "boolean": true
+        }
+      }
+    },
+    {
+      "source": "var.myvar1 . \" and forwarded to Origin\"",
+      "description": "uservar-set: -03 Section 8. Figure 3 second variable.",
+      "context": {
+        "var": {
+          "struct": {
+            "fields": {
+              "myvar1": {
+                "string": "example.com is my host from player"
+              }
+            },
+            "tpe": {
+              "name": "Variables",
+              "fields": {
+                "unset": "string",
+                "myvar1": "string"
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Success": {
+          "string": "example.com is my host from player and forwarded to Origin"
+        }
+      }
+    },
+    {
+      "source": "req.h.host . \" is my host from player\"",
+      "description": "uservar-fig2-expression: -03 Section 8. Figure 2 variable-value expression.",
+      "context": {
+        "req": {
+          "struct": {
+            "fields": {
+              "h": {
+                "struct": {
+                  "fields": {
+                    "host": {
+                      "string": "example.com"
+                    },
+                    "user-agent": {
+                      "string": "Mozilla/5.0 Safari/605"
+                    },
+                    "referer": {
+                      "string": "www.x.com"
+                    },
+                    "x-cache-key": {
+                      "string": "abc"
+                    }
+                  },
+                  "tpe": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "tpe": {
+              "name": "Request",
+              "fields": {
+                "uri": {
+                  "struct": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                },
+                "method": "string",
+                "scheme": "string",
+                "clientip": "string",
+                "clientport": "unsigned",
+                "h": {
+                  "struct": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Success": {
+          "string": "example.com is my host from player"
+        }
+      }
+    },
+    {
+      "source": "\"a\" . \"b\"",
+      "description": "op-concat: -03 Section 6.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "string": "ab"
+        }
+      }
+    },
+    {
+      "source": "req.h.host . \"-\" . req.h.referer",
+      "description": "op-concat-chain: -03 Section 6.",
+      "context": {
+        "req": {
+          "struct": {
+            "fields": {
+              "h": {
+                "struct": {
+                  "fields": {
+                    "host": {
+                      "string": "example.com"
+                    },
+                    "user-agent": {
+                      "string": "Mozilla/5.0 Safari/605"
+                    },
+                    "referer": {
+                      "string": "www.x.com"
+                    },
+                    "x-cache-key": {
+                      "string": "abc"
+                    }
+                  },
+                  "tpe": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "tpe": {
+              "name": "Request",
+              "fields": {
+                "uri": {
+                  "struct": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                },
+                "method": "string",
+                "scheme": "string",
+                "clientip": "string",
+                "clientport": "unsigned",
+                "h": {
+                  "struct": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Success": {
+          "string": "example.com-www.x.com"
+        }
+      }
+    },
+    {
+      "source": "\"a\".\"b\"",
+      "description": "op-concat-no-space-rejected: -03 Section 6. at least 1 space before/after the dot operator. Compile-time error (9.1), written as Failure Syntax: tamele splits failures into Syntax and Semantics, not compile-time and runtime.",
+      "context": {},
+      "outcome": {
+        "Failure": "Syntax"
+      }
+    },
+    {
+      "source": "\"a\". \"b\"",
+      "description": "op-concat-no-space-left-rejected: -03 Section 6. Compile-time error (9.1), written as Failure Syntax: tamele splits failures into Syntax and Semantics, not compile-time and runtime.",
+      "context": {},
+      "outcome": {
+        "Failure": "Syntax"
+      }
+    },
+    {
+      "source": "\"a\" .\"b\"",
+      "description": "op-concat-no-space-right-rejected: -03 Section 6. Compile-time error (9.1), written as Failure Syntax: tamele splits failures into Syntax and Semantics, not compile-time and runtime.",
+      "context": {},
+      "outcome": {
+        "Failure": "Syntax"
+      }
+    },
+    {
+      "source": "(1 + 2) * 3",
+      "description": "op-group: -03 Section 6.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "integer": 9
+        }
+      }
+    },
+    {
+      "source": "1 + 2 * 3",
+      "description": "op-precedence-mul-over-add: -03 Section 6.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "integer": 7
+        }
+      }
+    },
+    {
+      "source": "10 - 4 - 3",
+      "description": "op-left-assoc-sub: -03 Section 6.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "integer": 3
+        }
+      }
+    },
+    {
+      "source": "100 / 10 / 5",
+      "description": "op-left-assoc-div: -03 Section 6.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "integer": 2
+        }
+      }
+    },
+    {
+      "source": "2 + 3",
+      "description": "op-add: -03 Section 6.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "integer": 5
+        }
+      }
+    },
+    {
+      "source": "5 - 3",
+      "description": "op-sub: -03 Section 6.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "integer": 2
+        }
+      }
+    },
+    {
+      "source": "4 * 3",
+      "description": "op-mul: -03 Section 6.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "integer": 12
+        }
+      }
+    },
+    {
+      "source": "8 / 2",
+      "description": "op-div: -03 Section 6.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "integer": 4
+        }
+      }
+    },
+    {
+      "source": "7 % 4",
+      "description": "op-mod: -03 Section 6.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "integer": 3
+        }
+      }
+    },
+    {
+      "source": "1.5 + 1.5",
+      "description": "op-real-add: -03 Section 6.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "real": 3.0
+        }
+      }
+    },
+    {
+      "source": "true ? \"a\" : \"b\"",
+      "description": "op-ternary-true: -03 Section 6.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "string": "a"
+        }
+      }
+    },
+    {
+      "source": "false ? \"a\" : \"b\"",
+      "description": "op-ternary-false: -03 Section 6.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "string": "b"
+        }
+      }
+    },
+    {
+      "source": "false ? 1 : false ? 2 : 3",
+      "description": "op-ternary-right-assoc: -03 Section 6.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "integer": 3
+        }
+      }
+    },
+    {
+      "source": "1 == 1 ? \"y\" : \"n\"",
+      "description": "op-ternary-lowest-precedence: -03 Section 6. ternary has lower precedence than all binary operators.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "string": "y"
+        }
+      }
+    },
+    {
+      "source": "true or false ? 1 : 2",
+      "description": "op-ternary-lower-than-or: -03 Section 6.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "integer": 1
+        }
+      }
+    },
+    {
+      "source": "true ? 1",
+      "description": "op-ternary-missing-colon-rejected: -03 Section 9.1. Compile-time error (9.1), written as Failure Syntax: tamele splits failures into Syntax and Semantics, not compile-time and runtime.",
+      "context": {},
+      "outcome": {
+        "Failure": "Syntax"
+      }
+    },
+    {
+      "source": "false or true",
+      "description": "op-or: -03 Section 6.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "boolean": true
+        }
+      }
+    },
+    {
+      "source": "true and false",
+      "description": "op-and: -03 Section 6.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "boolean": false
+        }
+      }
+    },
+    {
+      "source": "true or false and false",
+      "description": "op-and-over-or: -03 Section 6. and (3) binds tighter than or (2).",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "boolean": true
+        }
+      }
+    },
+    {
+      "source": "not true",
+      "description": "op-not-keyword: -03 Section 6.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "boolean": false
+        }
+      }
+    },
+    {
+      "source": "!true",
+      "description": "op-not-bang: -03 Section 6.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "boolean": false
+        }
+      }
+    },
+    {
+      "source": "not false and false",
+      "description": "op-not-over-and: -03 Section 6. not (8) binds tighter than and (3): (not false) and false.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "boolean": false
+        }
+      }
+    },
+    {
+      "source": "1 == 1",
+      "description": "op-eq-num: -03 Section 6.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "boolean": true
+        }
+      }
+    },
+    {
+      "source": "\"a\" == \"a\"",
+      "description": "op-eq-str: -03 Section 6.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "boolean": true
+        }
+      }
+    },
+    {
+      "source": "1 != 2",
+      "description": "op-ne: -03 Section 6.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "boolean": true
+        }
+      }
+    },
+    {
+      "source": "2 > 1",
+      "description": "op-gt: -03 Section 6.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "boolean": true
+        }
+      }
+    },
+    {
+      "source": "1 < 2",
+      "description": "op-lt: -03 Section 6.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "boolean": true
+        }
+      }
+    },
+    {
+      "source": "2 >= 2",
+      "description": "op-ge: -03 Section 6.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "boolean": true
+        }
+      }
+    },
+    {
+      "source": "3 <= 2",
+      "description": "op-le: -03 Section 6.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "boolean": false
+        }
+      }
+    },
+    {
+      "source": "1 + 1 == 2",
+      "description": "op-arith-over-cmp: -03 Section 6.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "boolean": true
+        }
+      }
+    },
+    {
+      "source": "1 < 2 == true",
+      "description": "op-cmp-left-assoc: -03 Section 6. same precedence 4, left-to-right: (1<2)==true.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "boolean": true
+        }
+      }
+    },
+    {
+      "source": "\"abc\" ~= \"abc\"",
+      "description": "op-regex-match: -03 Section 6.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "boolean": true
+        }
+      }
+    },
+    {
+      "source": "\"abc\" ~= \"xyz\"",
+      "description": "op-regex-nomatch: -03 Section 6.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "boolean": false
+        }
+      }
+    },
+    {
+      "source": "\"Mozilla Safari\" *= \"*Safari*\"",
+      "description": "op-glob-match: -03 Section 12.2. *= is a glob match per the 12.2 example; the 6 table does not list it.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "boolean": true
+        }
+      }
+    },
+    {
+      "source": "\"Mozilla\" *= \"*Safari*\"",
+      "description": "op-glob-nomatch: -03 Section 12.2.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "boolean": false
+        }
+      }
+    },
+    {
+      "source": "req.clientip ipmatch \"10.2.3.0/24\"",
+      "description": "op-ipmatch-cidr-hit: -03 Section 6.",
+      "context": {
+        "req": {
+          "struct": {
+            "fields": {
+              "clientip": {
+                "string": "10.2.3.4"
+              }
+            },
+            "tpe": {
+              "name": "Request",
+              "fields": {
+                "uri": {
+                  "struct": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                },
+                "method": "string",
+                "scheme": "string",
+                "clientip": "string",
+                "clientport": "unsigned",
+                "h": {
+                  "struct": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Success": {
+          "boolean": true
+        }
+      }
+    },
+    {
+      "source": "req.clientip ipmatch \"10.2.3.5\"",
+      "description": "op-ipmatch-addr-miss: -03 Section 6.",
+      "context": {
+        "req": {
+          "struct": {
+            "fields": {
+              "clientip": {
+                "string": "10.2.3.4"
+              }
+            },
+            "tpe": {
+              "name": "Request",
+              "fields": {
+                "uri": {
+                  "struct": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                },
+                "method": "string",
+                "scheme": "string",
+                "clientip": "string",
+                "clientport": "unsigned",
+                "h": {
+                  "struct": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Success": {
+          "boolean": false
+        }
+      }
+    },
+    {
+      "source": "req.clientip ipmatch \"2001:db8::/32\"",
+      "description": "op-ipmatch-v6: -03 Section 6.",
+      "context": {
+        "req": {
+          "struct": {
+            "fields": {
+              "clientip": {
+                "string": "2001:db8::1"
+              }
+            },
+            "tpe": {
+              "name": "Request",
+              "fields": {
+                "uri": {
+                  "struct": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                },
+                "method": "string",
+                "scheme": "string",
+                "clientip": "string",
+                "clientport": "unsigned",
+                "h": {
+                  "struct": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Success": {
+          "boolean": true
+        }
+      }
+    },
+    {
+      "source": "-(3)",
+      "description": "op-prefix-minus: -03 Section 4.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "integer": -3
+        }
+      }
+    },
+    {
+      "source": "+3",
+      "description": "op-prefix-plus: -03 Section 4.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "integer": 3
+        }
+      }
+    },
+    {
+      "source": "-1",
+      "description": "op-negative-literal: -03 Section 4.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "integer": -1
+        }
+      }
+    },
+    {
+      "source": "-5 + 3",
+      "description": "op-negative-arith: -03 Section 4.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "integer": -2
+        }
+      }
+    },
+    {
+      "source": "5 | 2",
+      "description": "op-bit-or: -03 Section 4. grammar lists this operator but section 6 does not define it; expected value is inferred from the operator name.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "integer": 7
+        }
+      }
+    },
+    {
+      "source": "6 & 3",
+      "description": "op-bit-and: -03 Section 4. grammar lists this operator but section 6 does not define it; expected value is inferred from the operator name.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "integer": 2
+        }
+      }
+    },
+    {
+      "source": "~5",
+      "description": "op-bit-not: -03 Section 4. grammar lists this operator but section 6 does not define it; expected value is inferred from the operator name.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "integer": -6
+        }
+      }
+    },
+    {
+      "source": "1 << 3",
+      "description": "op-bit-shl: -03 Section 4. grammar lists this operator but section 6 does not define it; expected value is inferred from the operator name.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "integer": 8
+        }
+      }
+    },
+    {
+      "source": "16 >> 2",
+      "description": "op-bit-shr: -03 Section 4. grammar lists this operator but section 6 does not define it; expected value is inferred from the operator name.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "integer": 4
+        }
+      }
+    },
+    {
+      "source": "\"abc\" regexmatch \"abc\"",
+      "description": "op-regexmatch-word: -03 Section 4. grammar lists this operator but section 6 does not define it; expected value is inferred from the operator name.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "boolean": true
+        }
+      }
+    },
+    {
+      "source": "\"ABC\" regexmatchi \"abc\"",
+      "description": "op-regexmatchi-word: -03 Section 4. grammar lists this operator but section 6 does not define it; expected value is inferred from the operator name.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "boolean": true
+        }
+      }
+    },
+    {
+      "source": "\"abc\" !regexmatch \"xyz\"",
+      "description": "op-not-regexmatch-word: -03 Section 4. grammar lists this operator but section 6 does not define it; expected value is inferred from the operator name.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "boolean": true
+        }
+      }
+    },
+    {
+      "source": "\"abc\" globmatch \"a*\"",
+      "description": "op-globmatch-word: -03 Section 4. grammar lists this operator but section 6 does not define it; expected value is inferred from the operator name.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "boolean": true
+        }
+      }
+    },
+    {
+      "source": "\"ABC\" globmatchi \"a*\"",
+      "description": "op-globmatchi-word: -03 Section 4. grammar lists this operator but section 6 does not define it; expected value is inferred from the operator name.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "boolean": true
+        }
+      }
+    },
+    {
+      "source": "\"abc\" !globmatch \"z*\"",
+      "description": "op-not-globmatch-word: -03 Section 4. grammar lists this operator but section 6 does not define it; expected value is inferred from the operator name.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "boolean": true
+        }
+      }
+    },
+    {
+      "source": "\"abc\" !*= \"z*\"",
+      "description": "op-not-glob-sym: -03 Section 4. grammar lists this operator but section 6 does not define it; expected value is inferred from the operator name.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "boolean": true
+        }
+      }
+    },
+    {
+      "source": "req.clientip !ipmatch \"192.0.2.0/24\"",
+      "description": "op-not-ipmatch: -03 Section 4. grammar lists this operator but section 6 does not define it; expected value is inferred from the operator name.",
+      "context": {
+        "req": {
+          "struct": {
+            "fields": {
+              "clientip": {
+                "string": "10.2.3.4"
+              }
+            },
+            "tpe": {
+              "name": "Request",
+              "fields": {
+                "uri": {
+                  "struct": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                },
+                "method": "string",
+                "scheme": "string",
+                "clientip": "string",
+                "clientport": "unsigned",
+                "h": {
+                  "struct": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Success": {
+          "boolean": true
+        }
+      }
+    },
+    {
+      "source": "nil",
+      "description": "lit-nil: -03 Section 6.",
+      "context": {},
+      "outcome": {
+        "Success": "nil"
+      }
+    },
+    {
+      "source": "true",
+      "description": "lit-true: -03 Section 6.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "boolean": true
+        }
+      }
+    },
+    {
+      "source": "false",
+      "description": "lit-false: -03 Section 6.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "boolean": false
+        }
+      }
+    },
+    {
+      "source": "3.14",
+      "description": "lit-real: -03 Section 4.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "real": 3.14
+        }
+      }
+    },
+    {
+      "source": "\"\"",
+      "description": "lit-empty-string: -03 Section 4.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "string": ""
+        }
+      }
+    },
+    {
+      "source": "\"a\\\"b\"",
+      "description": "lit-escape-quote: -03 Section 4.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "string": "a\"b"
+        }
+      }
+    },
+    {
+      "source": "\"a\\\\b\"",
+      "description": "lit-escape-backslash: -03 Section 4.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "string": "a\\b"
+        }
+      }
+    },
+    {
+      "source": "\"a\\nb\"",
+      "description": "lit-escape-n: -03 Section 4.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "string": "a\nb"
+        }
+      }
+    },
+    {
+      "source": "\"a\\rb\"",
+      "description": "lit-escape-r: -03 Section 4.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "string": "a\rb"
+        }
+      }
+    },
+    {
+      "source": "\"a\\tb\"",
+      "description": "lit-escape-t: -03 Section 4.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "string": "a\tb"
+        }
+      }
+    },
+    {
+      "source": "\"a\\qb\"",
+      "description": "lit-escape-unknown-rejected: -03 Section 4. escaped-char admits only \\\" \\\\ \\n \\r \\t. Compile-time error (9.1), written as Failure Syntax: tamele splits failures into Syntax and Semantics, not compile-time and runtime.",
+      "context": {},
+      "outcome": {
+        "Failure": "Syntax"
+      }
+    },
+    {
+      "source": "'abc'",
+      "description": "lit-single-quote: -03 Section 12.2. ABNF string allows only DQUOTE but the 12.2-12.3 examples and Figures 2-3 use single quotes; the draft is inconsistent.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "string": "abc"
+        }
+      }
+    },
+    {
+      "source": "integer(\"42\")",
+      "description": "fn-integer: -03 Section 7.1.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "integer": 42
+        }
+      }
+    },
+    {
+      "source": "integer(nil)",
+      "description": "fn-integer-nil: -03 Section 7.1.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "integer": 0
+        }
+      }
+    },
+    {
+      "source": "integer(\"abc\")",
+      "description": "fn-integer-nonnumeric: -03 Section 7.1. Table 5 says 0; section 9.2 lists converting a non-numeric string to a number as a runtime error. The draft contradicts itself; vector follows Table 5.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "integer": 0
+        }
+      }
+    },
+    {
+      "source": "integer(0)",
+      "description": "fn-integer-zero: -03 Section 7.1.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "integer": 0
+        }
+      }
+    },
+    {
+      "source": "real(\"1.5\")",
+      "description": "fn-real: -03 Section 7.1.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "real": 1.5
+        }
+      }
+    },
+    {
+      "source": "real(nil)",
+      "description": "fn-real-nil: -03 Section 7.1.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "real": 0.0
+        }
+      }
+    },
+    {
+      "source": "string(42)",
+      "description": "fn-string: -03 Section 7.1.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "string": "42"
+        }
+      }
+    },
+    {
+      "source": "string(nil)",
+      "description": "fn-string-nil: -03 Section 7.1.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "string": "nil"
+        }
+      }
+    },
+    {
+      "source": "string(0)",
+      "description": "fn-string-zero: -03 Section 7.1.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "string": "0"
+        }
+      }
+    },
+    {
+      "source": "string(req.uri.query.nokey)",
+      "description": "fn-string-of-absent-query: -03 Section 7.1. req.uri.query.<key> comes from the String Uri.query, which cannot also be a struct of keys; the evaluator must derive the key from it.",
+      "context": {
+        "req": {
+          "struct": {
+            "fields": {
+              "uri": {
+                "struct": {
+                  "fields": {
+                    "path": {
+                      "string": "/a/b/c.mp4"
+                    },
+                    "pathquery": {
+                      "string": "/a/b/c.mp4?k1=v1&k2=&k3"
+                    },
+                    "query": {
+                      "string": "k1=v1&k2=&k3"
+                    }
+                  },
+                  "tpe": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "tpe": {
+              "name": "Request",
+              "fields": {
+                "uri": {
+                  "struct": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                },
+                "method": "string",
+                "scheme": "string",
+                "clientip": "string",
+                "clientport": "unsigned",
+                "h": {
+                  "struct": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Success": {
+          "string": "nil"
+        }
+      }
+    },
+    {
+      "source": "boolean(1)",
+      "description": "fn-boolean-nonzero: -03 Section 7.1.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "boolean": true
+        }
+      }
+    },
+    {
+      "source": "boolean(nil)",
+      "description": "fn-boolean-nil: -03 Section 7.1.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "boolean": false
+        }
+      }
+    },
+    {
+      "source": "boolean(\"abc\")",
+      "description": "fn-boolean-nonnumeric: -03 Section 7.1.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "boolean": true
+        }
+      }
+    },
+    {
+      "source": "boolean(0)",
+      "description": "fn-boolean-zero: -03 Section 7.1.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "boolean": false
+        }
+      }
+    },
+    {
+      "source": "upper(\"abc\")",
+      "description": "fn-upper: -03 Section 7.2.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "string": "ABC"
+        }
+      }
+    },
+    {
+      "source": "lower(\"ABC\")",
+      "description": "fn-lower: -03 Section 7.2.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "string": "abc"
+        }
+      }
+    },
+    {
+      "source": "lower(req.uri)",
+      "description": "fn-lower-req-uri: -03 Section 12.1.",
+      "context": {
+        "req": {
+          "struct": {
+            "fields": {
+              "uri": {
+                "string": "/A/B/C.MP4?k1=v1&k2=&k3"
+              }
+            },
+            "tpe": {
+              "name": "RequestUriString",
+              "fields": {
+                "uri": "string",
+                "method": "string",
+                "scheme": "string",
+                "clientip": "string",
+                "clientport": "unsigned",
+                "h": {
+                  "struct": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Success": {
+          "string": "/a/b/c.mp4?k1=v1&k2=&k3"
+        }
+      }
+    },
+    {
+      "source": "match(\"abc\", \"[0-9]+\")",
+      "description": "fn-match-none: -03 Section 7.3. Table 7: an empty string is returned if there is no match.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "string": ""
+        }
+      }
+    },
+    {
+      "source": "add_query(\"/p?a=1\", \"b\", \"2\")",
+      "description": "fn-add-query: -03 Section 7.3. Table 7 says 2 args but the signature shows 3 (Input, q, v).",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "string": "/p?a=1&b=2"
+        }
+      }
+    },
+    {
+      "source": "add_query(\"/p\", \"b\", nil)",
+      "description": "fn-add-query-nil-value: -03 Section 7.3. if v is nil just add q.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "string": "/p?b"
+        }
+      }
+    },
+    {
+      "source": "add_query_multi(\"/p?a=1\", \"a=9,b=2\")",
+      "description": "fn-add-query-multi: -03 Section 7.3. existing keys are replaced.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "string": "/p?a=9&b=2"
+        }
+      }
+    },
+    {
+      "source": "add_query_multi(\"/p?a=1\", \"a\")",
+      "description": "fn-add-query-multi-keyonly-keeps: -03 Section 7.3. a qvs element with a key but no value keeps the existing value.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "string": "/p?a=1"
+        }
+      }
+    },
+    {
+      "source": "remove_query(\"/p?a=1&b=2&a=3\", \"a\")",
+      "description": "fn-remove-query: -03 Section 7.3. removes all occurrences.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "string": "/p?b=2"
+        }
+      }
+    },
+    {
+      "source": "remove_query_multi(\"/p?a=1&b=2&c=3\", \"a,c\")",
+      "description": "fn-remove-query-multi: -03 Section 7.3.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "string": "/p?b=2"
+        }
+      }
+    },
+    {
+      "source": "keep_query_multi(\"/p?a=1&b=2&c=3\", \"a,c\")",
+      "description": "fn-keep-query-multi: -03 Section 7.3. keep_query_multi is in Table 7 and 11.1 but absent from the function-name production in section 4.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "string": "/p?a=1&c=3"
+        }
+      }
+    },
+    {
+      "source": "path_element(\"/a/b/c.mp4\", -1)",
+      "description": "fn-path-element-last: -03 Section 7.3. -1 returns the last element; the index base for n>=0 is not stated, so no such vector.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "string": "c.mp4"
+        }
+      }
+    },
+    {
+      "source": "frobnicate(\"x\")",
+      "description": "err-unknown-function: -03 Section 9.1. Compile-time error (9.1), written as Failure Semantics: tamele splits failures into Syntax and Semantics, not compile-time and runtime.",
+      "context": {},
+      "outcome": {
+        "Failure": "Semantics"
+      }
+    },
+    {
+      "source": "1 @ 2",
+      "description": "err-unknown-operator: -03 Section 9.1. Compile-time error (9.1), written as Failure Syntax: tamele splits failures into Syntax and Semantics, not compile-time and runtime.",
+      "context": {},
+      "outcome": {
+        "Failure": "Syntax"
+      }
+    },
+    {
+      "source": "upper()",
+      "description": "err-too-few-args: -03 Section 9.1. Compile-time error (9.1), written as Failure Semantics: tamele splits failures into Syntax and Semantics, not compile-time and runtime.",
+      "context": {},
+      "outcome": {
+        "Failure": "Semantics"
+      }
+    },
+    {
+      "source": "upper(\"a\", \"b\")",
+      "description": "err-too-many-args: -03 Section 9.1. Compile-time error (9.1), written as Failure Semantics: tamele splits failures into Syntax and Semantics, not compile-time and runtime.",
+      "context": {},
+      "outcome": {
+        "Failure": "Semantics"
+      }
+    },
+    {
+      "source": "match(\"a\")",
+      "description": "err-too-few-args-match: -03 Section 9.1. Compile-time error (9.1), written as Failure Semantics: tamele splits failures into Syntax and Semantics, not compile-time and runtime.",
+      "context": {},
+      "outcome": {
+        "Failure": "Semantics"
+      }
+    },
+    {
+      "source": "path_element(\"/a/b\", \"x\")",
+      "description": "err-wrong-arg-type: -03 Section 9.1. Incorrect type of argument is a compile-time error. Compile-time error (9.1), written as Failure Semantics: tamele splits failures into Syntax and Semantics, not compile-time and runtime.",
+      "context": {},
+      "outcome": {
+        "Failure": "Semantics"
+      }
+    },
+    {
+      "source": "(1 + 2",
+      "description": "err-unbalanced-paren: -03 Section 9.1. Compile-time error (9.1), written as Failure Syntax: tamele splits failures into Syntax and Semantics, not compile-time and runtime.",
+      "context": {},
+      "outcome": {
+        "Failure": "Syntax"
+      }
+    },
+    {
+      "source": "1 +",
+      "description": "err-trailing-operator: -03 Section 9.1. Compile-time error (9.1), written as Failure Syntax: tamele splits failures into Syntax and Semantics, not compile-time and runtime.",
+      "context": {},
+      "outcome": {
+        "Failure": "Syntax"
+      }
+    },
+    {
+      "source": "\"abc",
+      "description": "err-unterminated-string: -03 Section 9.1. Compile-time error (9.1), written as Failure Syntax: tamele splits failures into Syntax and Semantics, not compile-time and runtime.",
+      "context": {},
+      "outcome": {
+        "Failure": "Syntax"
+      }
+    },
+    {
+      "source": "",
+      "description": "err-empty-expression: -03 Section 9.1. Compile-time error (9.1), written as Failure Syntax: tamele splits failures into Syntax and Semantics, not compile-time and runtime.",
+      "context": {},
+      "outcome": {
+        "Failure": "Syntax"
+      }
+    },
+    {
+      "source": "req.h.",
+      "description": "err-empty-header-name: -03 Section 9.1. Compile-time error (9.1), written as Failure Semantics: tamele splits failures into Syntax and Semantics, not compile-time and runtime.",
+      "context": {
+        "req": {
+          "struct": {
+            "fields": {
+              "uri": {
+                "struct": {
+                  "fields": {
+                    "path": {
+                      "string": "/a/b/c.mp4"
+                    },
+                    "pathquery": {
+                      "string": "/a/b/c.mp4?k1=v1&k2=&k3"
+                    },
+                    "query": {
+                      "string": "k1=v1&k2=&k3"
+                    }
+                  },
+                  "tpe": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                }
+              },
+              "method": {
+                "string": "GET"
+              },
+              "scheme": {
+                "string": "https"
+              },
+              "clientip": {
+                "string": "10.2.3.4"
+              },
+              "clientport": {
+                "unsigned": 4433
+              },
+              "h": {
+                "struct": {
+                  "fields": {
+                    "host": {
+                      "string": "example.com"
+                    },
+                    "user-agent": {
+                      "string": "Mozilla/5.0 Safari/605"
+                    },
+                    "referer": {
+                      "string": "www.x.com"
+                    },
+                    "x-cache-key": {
+                      "string": "abc"
+                    }
+                  },
+                  "tpe": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "tpe": {
+              "name": "Request",
+              "fields": {
+                "uri": {
+                  "struct": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                },
+                "method": "string",
+                "scheme": "string",
+                "clientip": "string",
+                "clientport": "unsigned",
+                "h": {
+                  "struct": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Failure": "Semantics"
+      }
+    },
+    {
+      "source": "req.h.x-cache-key",
+      "description": "ex-cache-key-header: -03 Section 12.1. Figure 5.",
+      "context": {
+        "req": {
+          "struct": {
+            "fields": {
+              "h": {
+                "struct": {
+                  "fields": {
+                    "host": {
+                      "string": "example.com"
+                    },
+                    "user-agent": {
+                      "string": "Mozilla/5.0 Safari/605"
+                    },
+                    "referer": {
+                      "string": "www.x.com"
+                    },
+                    "x-cache-key": {
+                      "string": "abc"
+                    }
+                  },
+                  "tpe": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "tpe": {
+              "name": "Request",
+              "fields": {
+                "uri": {
+                  "struct": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                },
+                "method": "string",
+                "scheme": "string",
+                "clientip": "string",
+                "clientport": "unsigned",
+                "h": {
+                  "struct": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Success": {
+          "string": "abc"
+        }
+      }
+    },
+    {
+      "source": "req.h.user-agent *= '*Safari*' and req.h.referer == 'www.x.com'",
+      "description": "ex-expression-match-true: -03 Section 12.2. Figure 7 (line-wrapped in the draft; joined here).",
+      "context": {
+        "req": {
+          "struct": {
+            "fields": {
+              "h": {
+                "struct": {
+                  "fields": {
+                    "host": {
+                      "string": "example.com"
+                    },
+                    "user-agent": {
+                      "string": "Mozilla/5.0 Safari/605"
+                    },
+                    "referer": {
+                      "string": "www.x.com"
+                    },
+                    "x-cache-key": {
+                      "string": "abc"
+                    }
+                  },
+                  "tpe": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "tpe": {
+              "name": "Request",
+              "fields": {
+                "uri": {
+                  "struct": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                },
+                "method": "string",
+                "scheme": "string",
+                "clientip": "string",
+                "clientport": "unsigned",
+                "h": {
+                  "struct": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Success": {
+          "boolean": true
+        }
+      }
+    },
+    {
+      "source": "req.h.user-agent *= '*Safari*' and req.h.referer == 'www.x.com'",
+      "description": "ex-expression-match-false: -03 Section 12.2. Figure 7, referer differs.",
+      "context": {
+        "req": {
+          "struct": {
+            "fields": {
+              "h": {
+                "struct": {
+                  "fields": {
+                    "host": {
+                      "string": "example.com"
+                    },
+                    "user-agent": {
+                      "string": "Mozilla/5.0 Safari/605"
+                    },
+                    "referer": {
+                      "string": "other.example"
+                    }
+                  },
+                  "tpe": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "tpe": {
+              "name": "Request",
+              "fields": {
+                "uri": {
+                  "struct": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                },
+                "method": "string",
+                "scheme": "string",
+                "clientip": "string",
+                "clientport": "unsigned",
+                "h": {
+                  "struct": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Success": {
+          "boolean": false
+        }
+      }
+    },
+    {
+      "source": "req.h.user-agent . '-' . req.h.host",
+      "description": "ex-response-transform-value: -03 Section 12.3. Figure 8.",
+      "context": {
+        "req": {
+          "struct": {
+            "fields": {
+              "h": {
+                "struct": {
+                  "fields": {
+                    "host": {
+                      "string": "example.com"
+                    },
+                    "user-agent": {
+                      "string": "Mozilla/5.0 Safari/605"
+                    },
+                    "referer": {
+                      "string": "www.x.com"
+                    },
+                    "x-cache-key": {
+                      "string": "abc"
+                    }
+                  },
+                  "tpe": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "tpe": {
+              "name": "Request",
+              "fields": {
+                "uri": {
+                  "struct": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                },
+                "method": "string",
+                "scheme": "string",
+                "clientip": "string",
+                "clientport": "unsigned",
+                "h": {
+                  "struct": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Success": {
+          "string": "Mozilla/5.0 Safari/605-example.com"
+        }
+      }
+    }
+  ]
+}

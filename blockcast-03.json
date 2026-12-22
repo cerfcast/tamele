@@ -2848,6 +2848,141 @@
       }
     },
     {
+      "source": "path_elements(\"/a/b/c.mp4\", 1, 2)",
+      "description": "fn-path-elements: -03 Section 7.3. Elements n to m, m included, joined with \"/\". The path starts with \"/\", so 1 is its first element whether an evaluator counts segments from 1 or splits on \"/\" and counts from 0.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "string": "a/b"
+        }
+      }
+    },
+    {
+      "source": "path_elements(\"/a/b/c.mp4\", 2, 2)",
+      "description": "fn-path-elements-one: -03 Section 7.3. n equal to m is one element.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "string": "b"
+        }
+      }
+    },
+    {
+      "source": "path_elements(\"/a/b/c.mp4\", 2, 3)",
+      "description": "fn-path-elements-to-last: -03 Section 7.3. m is the last element.",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "string": "b/c.mp4"
+        }
+      }
+    },
+    {
+      "source": "path_elements(\"/a/b/c.mp4\", 1, 3)",
+      "description": "fn-path-elements-all: -03 Section 7.3. All elements. The result has no leading \"/\".",
+      "context": {},
+      "outcome": {
+        "Success": {
+          "string": "a/b/c.mp4"
+        }
+      }
+    },
+    {
+      "source": "path_elements(req.uri.path, 1, 2)",
+      "description": "fn-path-elements-req-uri-path: -03 Section 7.3. Input from a variable.",
+      "context": {
+        "req": {
+          "struct": {
+            "fields": {
+              "uri": {
+                "struct": {
+                  "fields": {
+                    "path": {
+                      "string": "/a/b/c.mp4"
+                    },
+                    "pathquery": {
+                      "string": "/a/b/c.mp4?k1=v1&k2=&k3"
+                    },
+                    "query": {
+                      "string": "k1=v1&k2=&k3"
+                    }
+                  },
+                  "tpe": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "tpe": {
+              "name": "Request",
+              "fields": {
+                "uri": {
+                  "struct": {
+                    "name": "Uri",
+                    "fields": {
+                      "path": "string",
+                      "pathquery": "string",
+                      "query": "string"
+                    }
+                  }
+                },
+                "method": "string",
+                "scheme": "string",
+                "clientip": "string",
+                "clientport": "unsigned",
+                "h": {
+                  "struct": {
+                    "name": "Headers",
+                    "fields": {
+                      "host": "string",
+                      "user-agent": "string",
+                      "referer": "string",
+                      "x-cache-key": "string",
+                      "content-type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outcome": {
+        "Success": {
+          "string": "a/b"
+        }
+      }
+    },
+    {
+      "source": "path_elements(\"/a/b/c.mp4\", 1)",
+      "description": "err-path-elements-too-few-args: -03 Section 9.1. Compile-time error (9.1), written as Failure Semantics.",
+      "context": {},
+      "outcome": {
+        "Failure": "Semantics"
+      }
+    },
+    {
+      "source": "path_elements(\"/a/b/c.mp4\", 1, 2, 3)",
+      "description": "err-path-elements-too-many-args: -03 Section 9.1. Compile-time error (9.1), written as Failure Semantics.",
+      "context": {},
+      "outcome": {
+        "Failure": "Semantics"
+      }
+    },
+    {
+      "source": "path_elements(\"/a/b/c.mp4\", 1, \"2\")",
+      "description": "err-path-elements-wrong-arg-type: -03 Section 9.1. Compile-time error (9.1), written as Failure Semantics.",
+      "context": {},
+      "outcome": {
+        "Failure": "Semantics"
+      }
+    },
+    {
       "source": "frobnicate(\"x\")",
       "description": "err-unknown-function: -03 Section 9.1. Compile-time error (9.1), written as Failure Semantics: tamele splits failures into Syntax and Semantics, not compile-time and runtime.",
       "context": {},
